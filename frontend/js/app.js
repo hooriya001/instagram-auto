@@ -296,11 +296,19 @@ async function previewAICopy() {
 // 9. Launch / Pause Campaign Engine
 async function toggleCampaign() {
     try {
-        const res = await fetch(`${API_BASE}/campaign/toggle`, { method: "POST" });
+        const res = await fetch(`${API_BASE}/campaign/toggle`, {
+            method: "POST"
+        });
+
         const data = await res.json();
+
+        console.log("Campaign status changed successfully.");
+
         fetchStats();
+
     } catch (e) {
-        console.error(e);
+        console.error("Failed to toggle campaign:", e);
+        alert("Unable to change campaign status. Please try again.");
     }
 }
 
