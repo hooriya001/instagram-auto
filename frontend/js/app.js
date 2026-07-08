@@ -300,12 +300,20 @@ async function toggleCampaign() {
             method: "POST"
         });
 
-        const data = await res.json();
+        if (!res.ok) {
+            let details = `${res.status} ${res.statusText}`;
+            try {
+                const body = await res.json();
+                details = body?.error || body?.message || details;
+            } catch (_) {
+                // ignore non-JSON responses
+            }
+            throw new Error(details);
+        }
 
         console.log("Campaign status changed successfully.");
 
         fetchStats();
-
     } catch (e) {
         console.error("Failed to toggle campaign:", e);
         alert("Unable to change campaign status. Please try again.");
